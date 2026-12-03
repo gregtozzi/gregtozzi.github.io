@@ -68,49 +68,28 @@
   nav ul a:hover { color: var(--ink); }
   @media (max-width: 720px) { nav ul { display: none; } }
 
-  /* Hero: a drawing sheet */
-  .sheet {
-    margin: var(--space-6) auto 0;
-    border: 1pt solid var(--ink);
-    position: relative;
-    background:
-      linear-gradient(var(--gray-050) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--gray-050) 1px, transparent 1px) 0 0 / 24px 24px;
+  /* Hero: a year of SF Bay traffic as the background */
+  .hero { position: relative; height: min(86vh, 56.25vw); min-height: 520px; overflow: hidden; border-bottom: 0.75pt solid var(--ink); }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+  .hero .wrap { position: absolute; inset: 0; z-index: 1; max-width: none; padding: 0; }
+  .hero-text {
+    position: absolute; left: 61%; right: 3%; top: 20%; max-width: 520px;
   }
-  .sheet::before {
-    content: ""; position: absolute; inset: 6px;
-    border: 0.5pt solid var(--gray-400); pointer-events: none;
+  .hero h1 {
+    margin: 0; font-weight: 700; text-transform: uppercase; white-space: nowrap;
+    letter-spacing: 0.14em; font-size: clamp(28px, 3.3vw, 52px); line-height: 1;
   }
-  .sheet-inner { padding: 64px 48px 0; position: relative; }
-  .sheet .eyebrow { color: var(--gray-600); margin: 0 0 var(--space-4); }
-  .sheet h1 {
-    font-size: clamp(48px, 9vw, 104px);
-    line-height: 0.95;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    margin: 0;
-  }
-  .sheet .lede { max-width: 620px; font-size: 20px; color: var(--gray-700); margin: var(--space-6) 0 0; }
-  .diagram { margin: 48px 0 40px; overflow-x: auto; }
-  .diagram svg { min-width: 760px; width: 100%; height: auto; }
-  .titleblock {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    border-top: 1pt solid var(--ink);
-    background: var(--paper);
-    position: relative;
-  }
-  .titleblock div { padding: 10px 14px; border-left: 0.75pt solid var(--ink); }
-  .titleblock div:first-child { border-left: 0; }
-  .titleblock .k { display: block; color: var(--gray-500); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .titleblock .v { font-size: 14px; }
-  .titleblock a.v { text-decoration: none; border-bottom: 2px solid var(--signal); }
-  @media (max-width: 720px) {
-    .sheet-inner { padding: 40px 24px 0; }
-    .titleblock { grid-template-columns: 1fr 1fr; }
-    .titleblock div:nth-child(3) { border-left: 0; }
-    .titleblock div:nth-child(n+3) { border-top: 0.75pt solid var(--ink); }
+  .hero .eyebrow { color: var(--gray-600); margin: var(--space-4) 0 0; }
+  .hero .lede { font-size: 19px; line-height: 1.5; color: var(--gray-700); margin: var(--space-6) 0 0; max-width: 440px; }
+  .hero-cap { max-width: var(--measure); margin: var(--space-3) auto 0; padding: 0 var(--space-6); font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+  .hero-cap b { color: var(--ink); font-weight: 700; margin-right: 6px; }
+  .hero-cap .sig { color: var(--signal); font-weight: 700; }
+  @media (max-width: 1100px) {
+    .hero { height: auto; min-height: 0; border-bottom: 0; }
+    .hero img { position: static; height: auto; aspect-ratio: 16 / 10; object-position: 30% 50%; border-top: 0.75pt solid var(--ink); border-bottom: 0.75pt solid var(--ink); }
+    .hero .wrap { position: static; padding: 0 var(--space-6); }
+    .hero-text { position: static; padding: 48px 0 32px; max-width: none; }
+    .hero h1 { white-space: normal; font-size: clamp(30px, 8vw, 48px); }
   }
 
   /* Sections */
@@ -131,7 +110,6 @@
     .cols { grid-template-columns: 1fr; }
     .cols > div:first-child { display: none; }
   }
-  @media (max-width: 600px) { .diagram { display: none; } .sheet-inner { padding-bottom: 32px; } }
 
   .prose p { max-width: 700px; margin: 0 0 var(--space-4); }
   .prose p.big { font-size: 22px; line-height: 1.45; color: var(--ink); }
@@ -263,58 +241,17 @@
   </div>
 </nav>
 
-<header id="top" class="wrap">
-  <div class="sheet">
-    <div class="sheet-inner">
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Greg Tozzi</h1>
       <p class="eyebrow caps">AI/ML Engineer &nbsp;·&nbsp; Technical Leader &nbsp;·&nbsp; Retired Military Officer</p>
-      <h1>Greg<br>Tozzi</h1>
-      <p class="lede">I put AI into the hands of warfighters: computer vision and language models running on small, constrained hardware, tested in the field alongside the people who use them.</p>
-
-      <div class="diagram" aria-label="Diagram: sensor data flows into an edge model on constrained hardware, which delivers information to the operator.">
-        <svg viewBox="0 0 960 150" xmlns="http://www.w3.org/2000/svg" font-family="Futura, 'Futura PT', Jost, 'Century Gothic', sans-serif">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
-            </marker>
-          </defs>
-          <!-- group frame -->
-          <rect x="268" y="14" width="424" height="122" fill="#f4f4f4" stroke="#8c8c8c" stroke-width="1" stroke-dasharray="4 2"/>
-          <text x="278" y="30" font-size="10" font-weight="500" letter-spacing="0.9" fill="#5c5c5c">AT THE EDGE · DISCONNECTED, LOW POWER</text>
-          <!-- sensor (pill) -->
-          <rect x="20" y="52" width="170" height="52" rx="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.33"/>
-          <text x="105" y="76" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">SENSOR</text>
-          <text x="105" y="94" text-anchor="middle" font-size="11" fill="#5c5c5c">Camera, AIS, radio</text>
-          <!-- arrow 1 -->
-          <line x1="190" y1="78" x2="282" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
-          <text x="228" y="70" text-anchor="middle" font-size="9" font-weight="500" letter-spacing="0.9" fill="#1a1a1a">RAW DATA</text>
-          <!-- edge model (signal) -->
-          <rect x="285" y="46" width="190" height="64" fill="#f6ddd2" stroke="#c4421a" stroke-width="2.67"/>
-          <text x="380" y="74" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.8" fill="#c4421a">EDGE MODEL</text>
-          <text x="380" y="93" text-anchor="middle" font-size="11" fill="#404040">CV · SLM · SNN</text>
-          <!-- arrow 2 -->
-          <line x1="475" y1="78" x2="512" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
-          <!-- runtime -->
-          <rect x="515" y="46" width="165" height="64" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.33"/>
-          <text x="597" y="74" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">RUNTIME</text>
-          <text x="597" y="93" text-anchor="middle" font-size="11" fill="#5c5c5c">Jetson · phone · Loihi</text>
-          <!-- arrow 3 -->
-          <line x1="680" y1="78" x2="767" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
-          <text x="730" y="70" text-anchor="middle" font-size="9" font-weight="500" letter-spacing="0.9" fill="#1a1a1a">INSIGHT</text>
-          <!-- operator (pill) -->
-          <rect x="770" y="52" width="170" height="52" rx="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.33"/>
-          <text x="855" y="76" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">OPERATOR</text>
-          <text x="855" y="94" text-anchor="middle" font-size="11" fill="#5c5c5c">ATAK, on-body</text>
-        </svg>
-      </div>
-    </div>
-    <div class="titleblock">
-      <div><span class="k">Currently</span><span class="v">Lead AI/ML Engineer, Booz Allen Hamilton</span></div>
-      <div><span class="k">Service</span><span class="v">Capt., USCG (ret.)</span></div>
-      <div><span class="k">Research</span><span class="v">D.Eng., Penn State</span></div>
-      <div><span class="k">Document</span><a class="v" href="media/Greg_Tozzi_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></div>
+      <p class="lede">I put AI into the hands of defense clients: computer vision and language models running on small, constrained hardware, tested in the field alongside the people who use them.</p>
     </div>
   </div>
+  <img src="media/sfbay-hexes.webp" alt="Hexagonal heat map of a year of vessel traffic on San Francisco Bay: dark channels run from the Golden Gate through the central bay and up to Carquinez Strait, with a short orange band of predicted vessel paths south of the Bay Bridge.">
 </header>
+<p class="hero-cap"><b>Fig. 0</b>A year of vessel traffic on San Francisco Bay (June 2023 to June 2024) from my D.Eng. praxis: 14.8 million one-minute AIS positions binned into H3 hexagons and shaded by how many vessel tracks crossed each one. In <span class="sig">orange</span>, my model's most likely 30-minute paths for one vessel, given six minutes of its track (white).</p>
 
 <main class="wrap">
 
@@ -331,7 +268,7 @@
         <div class="block"><h3>Small Language Models</h3><p>Using SLMs to structure raw operational data and extract actionable information at the edge.</p></div>
         <div class="block"><h3>ATAK Development</h3><p>Architecting and leading projects built on the Android Team Awareness Kit for tactical applications.</p></div>
         <div class="block"><h3>Internal Investment</h3><p>Directing R&amp;D initiatives that shape organizational technical direction.</p></div>
-        <div class="block"><h3>Tech ⟷ Mission</h3><p>Translating cutting-edge AI capabilities into tools that work for warfighters in the field.</p></div>
+        <div class="block"><h3>Tech ⟷ Mission</h3><p>Translating cutting-edge AI capabilities into tools that work for defense clients in the field.</p></div>
       </div>
     </div></div>
   </section>
@@ -493,7 +430,6 @@
 <footer>
   <div class="wrap caps">
     <span>© 2026 Gregory Tozzi</span>
-    <span>Sheet 1 of 1</span>
   </div>
 </footer>
 
