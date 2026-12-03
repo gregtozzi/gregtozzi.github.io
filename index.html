@@ -81,15 +81,19 @@
   }
   .hero .eyebrow { color: var(--gray-600); margin: var(--space-4) 0 0; }
   .hero .lede { font-size: 19px; line-height: 1.5; color: var(--gray-700); margin: var(--space-6) 0 0; max-width: 440px; }
-  .hero-cap { max-width: var(--measure); margin: var(--space-3) auto 0; padding: 0 var(--space-6); font-size: 13px; color: var(--gray-600); line-height: 1.5; }
-  .hero-cap b { color: var(--ink); font-weight: 700; margin-right: 6px; }
-  .hero-cap .sig { color: var(--signal); font-weight: 700; }
   @media (max-width: 1100px) {
-    .hero { height: auto; min-height: 0; border-bottom: 0; }
-    .hero img { position: static; height: auto; aspect-ratio: 16 / 10; object-position: 30% 50%; border-top: 0.75pt solid var(--ink); border-bottom: 0.75pt solid var(--ink); }
-    .hero .wrap { position: static; padding: 0 var(--space-6); }
-    .hero-text { position: static; padding: 48px 0 32px; max-width: none; }
-    .hero h1 { white-space: normal; font-size: clamp(30px, 8vw, 48px); }
+    .hero { height: auto; min-height: 0; aspect-ratio: auto; }
+    .hero img { object-position: 38% 50%; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 46%, rgba(255,255,255,0) 72%); }
+    .hero .wrap { position: relative; inset: auto; padding: 0 var(--space-6); }
+    .hero-text { position: static; padding: 56px 0 46vw; max-width: 640px; }
+    .hero h1 { white-space: normal; font-size: clamp(30px, 7vw, 48px); }
+  }
+  @media (max-width: 600px) {
+    .hero-text { padding: 40px 0 88vw; }
+    .hero img { object-position: 42% 50%; }
+    .hero::after { background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.93) 52%, rgba(255,255,255,0) 74%); }
   }
 
   /* Sections */
@@ -251,15 +255,14 @@
   </div>
   <img src="media/sfbay-hexes.webp" alt="Hexagonal heat map of a year of vessel traffic on San Francisco Bay: dark channels run from the Golden Gate through the central bay and up to Carquinez Strait, with a short orange band of predicted vessel paths south of the Bay Bridge.">
 </header>
-<p class="hero-cap"><b>Fig. 0</b>A year of vessel traffic on San Francisco Bay (June 2023 to June 2024) from my D.Eng. praxis: 14.8 million one-minute AIS positions binned into H3 hexagons and shaded by how many vessel tracks crossed each one. In <span class="sig">orange</span>, my model's most likely 30-minute paths for one vessel, given six minutes of its track (white).</p>
 
 <main class="wrap">
 
   <section id="about">
     <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
     <div class="cols"><div></div><div class="body prose">
-      <p class="big">I'm a retired U.S. Coast Guard Captain with an active security clearance. I lead teams that deploy edge AI systems — computer vision and large language models on resource-constrained hardware — for defense applications.</p>
-      <p>My work runs from the lab to the field, where my team and I test our products alongside Soldiers. I hold a Master of Information and Data Science from UC Berkeley and two engineering master's degrees from MIT, and I'm pursuing a Doctor of Engineering at Penn State. That pairing of hands-on AI/ML engineering with a career in leadership, operations, and strategy is what I bring: someone who bridges cutting-edge technology and real-world mission needs.</p>
+      <p class="big">I'm a retired U.S. Coast Guard Captain. I lead teams that deploy edge AI systems — computer vision and large language models on resource-constrained hardware — for defense applications.</p>
+      <p>My work runs from the lab to the field, where my team and I test our products alongside Soldiers. I hold a Master of Information and Data Science and an MBA from UC Berkeley and two engineering master's degrees from MIT, and I'm pursuing a Doctor of Engineering at Penn State. That pairing of hands-on AI/ML engineering with a career in leadership, operations, and strategy is what I bring: someone who bridges cutting-edge technology and real-world mission needs.</p>
       <a class="btn signal" href="media/Greg_Tozzi_Resume.pdf" target="_blank" rel="noopener">Read my résumé ↗</a>
 
       <div class="blocks">
@@ -320,7 +323,6 @@
       </div>
       <figure>
         <div class="frame"><img src="media/visualization.png" alt="Map of San Francisco Bay with vessel tracks drawn in orange from the Golden Gate to Oakland and up through Carquinez Strait, with bar charts of transits by day, by length and speed, and by route." loading="lazy"></div>
-        <figcaption><b>Fig. 1</b>Vessel transits on San Francisco Bay from Coast Guard AIS data, with transits broken down by day, vessel length and speed, and route.</figcaption>
       </figure>
     </div></div>
   </section>
