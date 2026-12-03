@@ -1,357 +1,501 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Greg Tozzi: Data Scientist">
-    <meta name="author" content="Greg Tozzi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Greg Tozzi — AI/ML engineer and technical lead deploying edge AI for defense. Retired U.S. Coast Guard Captain.">
+<meta name="author" content="Greg Tozzi">
+<title>Greg Tozzi — Edge AI Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Praxis Figures tokens */
+  :root {
+    --paper: #ffffff;
+    --ink: #1a1a1a;
+    --gray-700: #404040;
+    --gray-600: #5c5c5c;
+    --gray-500: #707070;
+    --gray-400: #8c8c8c;
+    --gray-300: #a6a6a6;
+    --gray-200: #d4d4d4;
+    --gray-100: #e8e8e8;
+    --gray-050: #f4f4f4;
+    --signal: #c4421a;
+    --signal-tint: #f6ddd2;
+    --cobalt: #1f4e99;
+    --cobalt-tint: #dbe4f2;
+    --sans: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+    --measure: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
 
-    <title>Greg Tozzi's Data Science Portfolio</title>
-    
-    <link rel="preconnect" href="https://fonts.gstatic.com"> 
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  /* Engineering-drawing voice */
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-6); }
 
-    <!-- CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/all.css" rel="stylesheet">
-    <link href="css/grayscale.css" rel="stylesheet">
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 0.75pt solid var(--ink);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  nav .mark { text-decoration: none; letter-spacing: 0.14em; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+  nav .mark span { color: var(--signal); }
+  nav ul { list-style: none; display: flex; gap: var(--space-6); margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--gray-600); }
+  nav ul a:hover { color: var(--ink); }
+  @media (max-width: 720px) { nav ul { display: none; } }
 
+  /* Hero: a drawing sheet */
+  .sheet {
+    margin: var(--space-6) auto 0;
+    border: 1pt solid var(--ink);
+    position: relative;
+    background:
+      linear-gradient(var(--gray-050) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--gray-050) 1px, transparent 1px) 0 0 / 24px 24px;
+  }
+  .sheet::before {
+    content: ""; position: absolute; inset: 6px;
+    border: 0.5pt solid var(--gray-400); pointer-events: none;
+  }
+  .sheet-inner { padding: 64px 48px 0; position: relative; }
+  .sheet .eyebrow { color: var(--gray-600); margin: 0 0 var(--space-4); }
+  .sheet h1 {
+    font-size: clamp(48px, 9vw, 104px);
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .sheet .lede { max-width: 620px; font-size: 20px; color: var(--gray-700); margin: var(--space-6) 0 0; }
+  .diagram { margin: 48px 0 40px; overflow-x: auto; }
+  .diagram svg { min-width: 760px; width: 100%; height: auto; }
+  .titleblock {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    border-top: 1pt solid var(--ink);
+    background: var(--paper);
+    position: relative;
+  }
+  .titleblock div { padding: 10px 14px; border-left: 0.75pt solid var(--ink); }
+  .titleblock div:first-child { border-left: 0; }
+  .titleblock .k { display: block; color: var(--gray-500); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .titleblock .v { font-size: 14px; }
+  .titleblock a.v { text-decoration: none; border-bottom: 2px solid var(--signal); }
+  @media (max-width: 720px) {
+    .sheet-inner { padding: 40px 24px 0; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock div:nth-child(3) { border-left: 0; }
+    .titleblock div:nth-child(n+3) { border-top: 0.75pt solid var(--ink); }
+  }
+
+  /* Sections */
+  section { padding: 96px 0 0; }
+  .sec-head {
+    display: grid; grid-template-columns: 64px 1fr; align-items: baseline;
+    border-top: 0.75pt solid var(--ink); padding-top: var(--space-3); margin-bottom: 40px;
+  }
+  .sec-head .num { font-weight: 700; color: var(--signal); font-size: 14px; }
+  .sec-head h2 {
+    margin: 0; font-size: 14px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .cols { display: grid; grid-template-columns: 64px 1fr; }
+  .cols > .body { min-width: 0; }
+  @media (max-width: 720px) {
+    .sec-head { grid-template-columns: 40px 1fr; }
+    .cols { grid-template-columns: 1fr; }
+    .cols > div:first-child { display: none; }
+  }
+  @media (max-width: 600px) { .diagram { display: none; } .sheet-inner { padding-bottom: 32px; } }
+
+  .prose p { max-width: 700px; margin: 0 0 var(--space-4); }
+  .prose p.big { font-size: 22px; line-height: 1.45; color: var(--ink); }
+  .prose p { color: var(--gray-700); }
+
+  .btn {
+    display: inline-block; text-decoration: none;
+    border: 1pt solid var(--ink); padding: 10px 18px; margin-top: var(--space-3);
+    text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.signal { background: var(--signal); border-color: var(--signal); color: var(--paper); }
+  .btn.signal:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* Capability blocks — diagram blocks */
+  .blocks {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6);
+    margin-top: 48px;
+  }
+  @media (max-width: 900px) { .blocks { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .blocks { grid-template-columns: 1fr; } }
+  .block {
+    border: 1pt solid var(--ink); background: var(--gray-100);
+    padding: var(--space-4);
+  }
+  .block.hot { background: var(--signal-tint); border: 2pt solid var(--signal); }
+  .block h3 {
+    margin: 0 0 var(--space-2); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .block p { margin: 0; font-size: 15px; color: var(--gray-700); line-height: 1.5; }
+
+  /* Record tables (education, fellowships, certs) */
+  .record { width: 100%; border-collapse: collapse; margin-bottom: 48px; }
+  .record caption {
+    text-align: left; caption-side: top; padding-bottom: var(--space-2);
+    color: var(--gray-600);
+  }
+  .record td {
+    border-top: 0.5pt solid var(--gray-200); padding: 14px 0; vertical-align: top;
+  }
+  .record tr:last-child td { border-bottom: 0.75pt solid var(--ink); }
+  .record tr:first-child td { border-top: 0.75pt solid var(--ink); }
+  .record td.when { width: 140px; color: var(--gray-500); font-size: 14px; white-space: nowrap; }
+  .record td.what strong { font-weight: 500; display: block; }
+  .record td.what span { color: var(--gray-600); font-size: 15px; }
+  .record td.link { text-align: right; width: 160px; }
+  .record tr.current td.what strong::after {
+    content: "IN PROGRESS"; margin-left: 10px; font-size: 10px; letter-spacing: 0.1em;
+    color: var(--signal); border: 1pt solid var(--signal); padding: 1px 6px; vertical-align: 2px;
+  }
+  .tlink { text-decoration: none; border-bottom: 1pt solid var(--gray-400); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .tlink:hover { border-color: var(--signal); color: var(--signal); }
+  @media (max-width: 640px) {
+    .record td.when { width: 90px; white-space: normal; }
+    .record td.link { width: auto; padding-left: 8px; }
+  }
+
+  /* Figure */
+  figure { margin: 0 0 48px; }
+  figure .frame { border: 1pt solid var(--ink); padding: var(--space-3); background: var(--paper); }
+  figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--gray-600); max-width: 700px; }
+  figcaption b { color: var(--ink); font-weight: 700; margin-right: 6px; }
+
+  .pub { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .pub { grid-template-columns: 1fr; } }
+  .pub-item { border-top: 0.75pt solid var(--ink); padding-top: var(--space-4); margin-bottom: 40px; }
+  .pub-item .meta { color: var(--gray-500); margin-bottom: var(--space-2); }
+  .pub-item h3 { margin: 0 0 var(--space-3); font-size: 24px; font-weight: 500; line-height: 1.2; }
+  .pub-item p { color: var(--gray-700); margin: 0 0 var(--space-3); }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 0.75pt solid var(--ink); }
+  @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+  .proj {
+    padding: var(--space-6) var(--space-6) var(--space-6) 0;
+    border-bottom: 0.5pt solid var(--gray-200);
+    display: flex; flex-direction: column;
+  }
+  .proj:nth-child(even) { padding: var(--space-6) 0 var(--space-6) var(--space-6); border-left: 0.5pt solid var(--gray-200); }
+  @media (max-width: 760px) {
+    .proj, .proj:nth-child(even) { padding: var(--space-6) 0; border-left: 0; }
+  }
+  .proj .idx { color: var(--gray-500); font-size: 11px; letter-spacing: 0.12em; }
+  .proj.hot .idx { color: var(--signal); font-weight: 700; }
+  .proj h3 { margin: var(--space-1) 0 var(--space-3); font-size: 19px; font-weight: 500; line-height: 1.3; }
+  .proj p { margin: 0 0 var(--space-4); font-size: 15px; color: var(--gray-700); line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+  .tags li {
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 0.75pt solid var(--gray-400); padding: 2px 7px; color: var(--gray-600);
+  }
+  .proj .links { margin-top: auto; display: flex; gap: var(--space-6); flex-wrap: wrap; }
+
+  /* Contact */
+  .contact {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1pt solid var(--ink);
+  }
+  .contact a {
+    padding: 28px var(--space-6); text-decoration: none; border-left: 0.75pt solid var(--ink);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .contact a:first-child { border-left: 0; }
+  .contact a:hover { background: var(--signal-tint); }
+  .contact .arrow { color: var(--signal); font-size: 20px; }
+  @media (max-width: 640px) {
+    .contact { grid-template-columns: 1fr; }
+    .contact a { border-left: 0; border-top: 0.75pt solid var(--ink); }
+    .contact a:first-child { border-top: 0; }
+  }
+
+  footer { margin: 96px 0 0; border-top: 0.75pt solid var(--ink); }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: var(--space-3); padding-bottom: 40px; color: var(--gray-500); flex-wrap: wrap; gap: var(--space-3); }
+</style>
 </head>
+<body>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-custom">
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">G<span>/</span>Tozzi</a>
+    <ul class="caps">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#published">Published</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
-        <div class="container">
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-                    <i class="fa fa-bars"></i>
-                </button>
-                <!-- <span style="color: #6C6; font-size: 135px;">&#x2B22;</span> 
+<header id="top" class="wrap">
+  <div class="sheet">
+    <div class="sheet-inner">
+      <p class="eyebrow caps">AI/ML Engineer &nbsp;·&nbsp; Technical Leader &nbsp;·&nbsp; Retired Military Officer</p>
+      <h1>Greg<br>Tozzi</h1>
+      <p class="lede">I put AI into the hands of warfighters: computer vision and language models running on small, constrained hardware, tested in the field alongside the people who use them.</p>
 
-                <a class="navbar-brand" a href="https://linkedin.com/in/gregorytozzi" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin fa-1x"></i>  <span class="light">Connect on Linkedin</span>
-                </a>-->
-                <a class="navbar-brand" a href="https://linkedin.com/in/gregorytozzi" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin fa-1x"></i>  <span class="light"> Connect on Linkedin</span>
-                </a>        
-            </div>
+      <div class="diagram" aria-label="Diagram: sensor data flows into an edge model on constrained hardware, which delivers information to the operator.">
+        <svg viewBox="0 0 960 150" xmlns="http://www.w3.org/2000/svg" font-family="Futura, 'Futura PT', Jost, 'Century Gothic', sans-serif">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+            </marker>
+          </defs>
+          <!-- group frame -->
+          <rect x="268" y="14" width="424" height="122" fill="#f4f4f4" stroke="#8c8c8c" stroke-width="1" stroke-dasharray="4 2"/>
+          <text x="278" y="30" font-size="10" font-weight="500" letter-spacing="0.9" fill="#5c5c5c">AT THE EDGE · DISCONNECTED, LOW POWER</text>
+          <!-- sensor (pill) -->
+          <rect x="20" y="52" width="170" height="52" rx="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.33"/>
+          <text x="105" y="76" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">SENSOR</text>
+          <text x="105" y="94" text-anchor="middle" font-size="11" fill="#5c5c5c">Camera, AIS, radio</text>
+          <!-- arrow 1 -->
+          <line x1="190" y1="78" x2="282" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
+          <text x="228" y="70" text-anchor="middle" font-size="9" font-weight="500" letter-spacing="0.9" fill="#1a1a1a">RAW DATA</text>
+          <!-- edge model (signal) -->
+          <rect x="285" y="46" width="190" height="64" fill="#f6ddd2" stroke="#c4421a" stroke-width="2.67"/>
+          <text x="380" y="74" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="0.8" fill="#c4421a">EDGE MODEL</text>
+          <text x="380" y="93" text-anchor="middle" font-size="11" fill="#404040">CV · SLM · SNN</text>
+          <!-- arrow 2 -->
+          <line x1="475" y1="78" x2="512" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
+          <!-- runtime -->
+          <rect x="515" y="46" width="165" height="64" fill="#e8e8e8" stroke="#1a1a1a" stroke-width="1.33"/>
+          <text x="597" y="74" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">RUNTIME</text>
+          <text x="597" y="93" text-anchor="middle" font-size="11" fill="#5c5c5c">Jetson · phone · Loihi</text>
+          <!-- arrow 3 -->
+          <line x1="680" y1="78" x2="767" y2="78" stroke="#1a1a1a" stroke-width="1.33" marker-end="url(#ah)"/>
+          <text x="730" y="70" text-anchor="middle" font-size="9" font-weight="500" letter-spacing="0.9" fill="#1a1a1a">INSIGHT</text>
+          <!-- operator (pill) -->
+          <rect x="770" y="52" width="170" height="52" rx="26" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.33"/>
+          <text x="855" y="76" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="0.8" fill="#1a1a1a">OPERATOR</text>
+          <text x="855" y="94" text-anchor="middle" font-size="11" fill="#5c5c5c">ATAK, on-body</text>
+        </svg>
+      </div>
+    </div>
+    <div class="titleblock">
+      <div><span class="k">Currently</span><span class="v">Lead AI/ML Engineer, Booz Allen Hamilton</span></div>
+      <div><span class="k">Service</span><span class="v">Capt., USCG (ret.)</span></div>
+      <div><span class="k">Research</span><span class="v">D.Eng., Penn State</span></div>
+      <div><span class="k">Document</span><a class="v" href="media/Greg_Tozzi_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></div>
+    </div>
+  </div>
+</header>
 
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
-                <ul class="nav navbar-nav">
-                    <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
-                    <li class="hidden">
-                        <a href="#page-top"></a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#about">About Me</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#education">Education</a>
-                    <li class="page-scroll">
-                        <a href="#pubs">Published Work</a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#projects">Projects</a>
-                    </li>
-               
-                    <li class="page-scroll">
-                        <a href="#contact">Contact</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container -->
-    </nav>
+<main class="wrap">
 
-    <section class="intro" style="background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('media/visualization.png') center center no-repeat; background-size: cover;">
-        <div class="intro-body">
-            <div class="container">
-                <div class="col-md-8 col-md-offset-2">
-                    <div style="background: rgba(255,255,255,0.5); padding: 20px 20px; display: inline-block; border-radius: 10px;">
-                        <h1 class="brand-heading">Greg Tozzi</h1>
-                        <p class="intro-text">AI/ML Engineer | Retired Military Officer | Technical Leader</p>
-                    </div>
-                    <div class="page-scroll">
-                        <a href="#about" class="btn btn-circle">
-                            <i class="fa fa-angle-double-down animated"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="about">
+    <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="cols"><div></div><div class="body prose">
+      <p class="big">I'm a retired U.S. Coast Guard Captain with an active security clearance. I lead teams that deploy edge AI systems — computer vision and large language models on resource-constrained hardware — for defense applications.</p>
+      <p>My work runs from the lab to the field, where my team and I test our products alongside Soldiers. I hold a Master of Information and Data Science from UC Berkeley and two engineering master's degrees from MIT, and I'm pursuing a Doctor of Engineering at Penn State. That pairing of hands-on AI/ML engineering with a career in leadership, operations, and strategy is what I bring: someone who bridges cutting-edge technology and real-world mission needs.</p>
+      <a class="btn signal" href="media/Greg_Tozzi_Resume.pdf" target="_blank" rel="noopener">Read my résumé ↗</a>
 
-    <section id="about" class="container content-section text-justified">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>About Me</h2>
-                <p class="about-me">I'm a retired senior military officer (Captain, U.S. Coast Guard) with an active security clearance and a passion for putting AI into the hands of warfighters. I lead teams deploying edge AI systems—computer vision and large language models on resource-constrained hardware—for defense applications. My work spans from the lab to the field, where my team and I test our products alongside Soldiers.</p>
-                <p>With a Master of Information and Data Science from UC Berkeley and a career built on achieving results under pressure, I bring a rare combination: hands-on AI/ML engineering skills paired with deep expertise in leadership, operations, and strategy. If you're looking for someone who bridges the gap between cutting-edge technology and real-world mission needs, let's connect.</p>
-                <p class="resume"><a href="media/Greg_Tozzi_Resume.pdf" target="_blank" rel="noopener noreferrer"">READ MY RESUME</a></p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h4>What I Do</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Technical Leadership.</strong> Maturing products from inception to TRL-6 and beyond. Transitioning projects from government labs to PEOs. Architecting for ATO.</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>Edge AI Deployment.</strong> Deploying CV models and LLMs to phones and Jetsons using vLLM, Ollama, MediaPipe, LiteRT, and TensorRT.</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Small Language Models.</strong> Using SLMs to structure raw operational data and extract actionable information at the edge.</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>ATAK Development.</strong> Architecting and leading projects built on the Android Team Awareness Kit for tactical applications.</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Internal Investment.</strong> Directing R&D initiatives that shape organizational technical direction.</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>Bridging Tech and Mission.</strong> Translating cutting-edge AI capabilities into tools that work for warfighters in the field.</p>
-            </div>
-        </div>
-    </section>
+      <div class="blocks">
+        <div class="block hot"><h3>Edge AI Deployment</h3><p>CV models and LLMs on phones and Jetsons with vLLM, Ollama, MediaPipe, LiteRT, and TensorRT.</p></div>
+        <div class="block"><h3>Technical Leadership</h3><p>Maturing products from inception to TRL-6 and beyond. Transitioning lab projects to PEOs. Architecting for ATO.</p></div>
+        <div class="block"><h3>Small Language Models</h3><p>Using SLMs to structure raw operational data and extract actionable information at the edge.</p></div>
+        <div class="block"><h3>ATAK Development</h3><p>Architecting and leading projects built on the Android Team Awareness Kit for tactical applications.</p></div>
+        <div class="block"><h3>Internal Investment</h3><p>Directing R&amp;D initiatives that shape organizational technical direction.</p></div>
+        <div class="block"><h3>Tech ⟷ Mission</h3><p>Translating cutting-edge AI capabilities into tools that work for warfighters in the field.</p></div>
+      </div>
+    </div></div>
+  </section>
 
-    <section id="education" class="container content-section text-justified">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>Education, Fellowships, and Certifications</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h4>Degrees</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="education"><strong>UC Berkeley School of Information</strong></p>
-                <p class="education">Master of Information and Data Science</p>
-                <p class="small-text">May 2021</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="education"><strong>UC Berkeley Haas School of Business</strong></p>
-                <p class="education">Master of Business Administration</p>
-                <p class="small-text">December 2008</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="education"><strong>Massachusetts Institute of Technology</strong></p>
-                <p class="education">S.M., Naval Architecture and Marine Engineering</p>
-                <p class="education">S.M., Mechanical Engineering</p>
-                <p class="education">May 2004</p>
-                <p class="small-text"><a href="https://dspace.mit.edu/handle/1721.1/33435" target="_blank" rel="noopener noreferrer">READ MY THESIS</a></p>
-            </div>
-            <div class="col-lg-4">
-                <p class="education"><strong>U.S. Coast Guard Academy</strong></p>
-                <p class="education">B.S., Naval Architecture and Marine Engineering</p>
-                <p class="education-footer">May 1998</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h4>Fellowships</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="education"><strong>Center for a New American Security</strong></p>
-                <p class="education-footer">Senior Military Fellow, 2016-2017</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="education"><strong>MIT Seminar XXI</strong></p>
-                <p class="education-footer">Fellow, 2014-2015</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h4>Certifications</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="education"><strong>Databricks Certified Data Engineer Associate</strong></p>
-                <p class="small-text">December 2022</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="education"><strong>Certified TensorFlow Developer</strong></p>
-                <p class="small-text">January 2021</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="education"><strong>Professional Scrum Product Owner I</strong></p>
-                <p class="small-text">April 2022</p>
-            </div>
-            <div class="col-lg-4">
-                <p class="education"><strong>KNIME L1</strong></p>
-                <p class="small-text">January 2022</p>
-            </div>
-        </div>
-    </section>
+  <section id="education">
+    <div class="sec-head"><span class="num">02</span><h2>Education, Fellowships &amp; Certifications</h2></div>
+    <div class="cols"><div></div><div class="body">
+      <table class="record">
+        <caption class="caps">Degrees</caption>
+        <tr class="current"><td class="when">In progress</td><td class="what"><strong>Penn State University</strong><span>Doctor of Engineering</span></td><td class="link"></td></tr>
+        <tr><td class="when">May 2021</td><td class="what"><strong>UC Berkeley School of Information</strong><span>Master of Information and Data Science</span></td><td class="link"></td></tr>
+        <tr><td class="when">Dec 2008</td><td class="what"><strong>UC Berkeley Haas School of Business</strong><span>Master of Business Administration</span></td><td class="link"></td></tr>
+        <tr><td class="when">May 2004</td><td class="what"><strong>Massachusetts Institute of Technology</strong><span>S.M., Naval Architecture and Marine Engineering · S.M., Mechanical Engineering</span></td><td class="link"><a class="tlink" href="https://dspace.mit.edu/handle/1721.1/33435" target="_blank" rel="noopener">Thesis ↗</a></td></tr>
+        <tr><td class="when">May 1998</td><td class="what"><strong>U.S. Coast Guard Academy</strong><span>B.S., Naval Architecture and Marine Engineering</span></td><td class="link"></td></tr>
+      </table>
 
-    <section id="pubs" class="container content-section text-justified">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2 class="pub-header">Published Work</h2>
-                <p class="small-text"><strong>Getting it Righter, Faster</strong> | CNAS | August 2020</p>
-                <p class="about-me">In a report published by the Center for a New American Security, a leading Washington, DC-based security policy think tank, Dr. Kaythrn McNabb Cochran and I argue that effective prediction is the cornerstone of agile decision-making. We survey predictive methodologies available to policymakers and present the results of a consulting engagement conducted with Good Judgment, Inc. and the U.S. Department of State. We identify key political and structural impediments to acting on model outputs and provided targeted recommendations to overcome them. Our work was informed by interviews with current and former cabinet secretaries, leaders and program managers at IARPA and In-Q-Tel, and members of the academic community.</p>
-                <p class="resume"><a href="https://www.cnas.org/publications/reports/getting-it-righter-faster" target="_blank" rel="noopener noreferrer">READ THE REPORT</a></p>
-                <p class="small-text"><strong>San Francisco Bar Pilots</strong> | 2024</p>
-                <p class="about-me">A visualization of San Francisco Bay vessel traffic included in a commemorative book produced by the San Francisco Bar Pilots.</p>
-            </div>
-        </div>
-    </section>
+      <table class="record">
+        <caption class="caps">Fellowships</caption>
+        <tr><td class="when">2016–2017</td><td class="what"><strong>Center for a New American Security</strong><span>Senior Military Fellow</span></td><td class="link"></td></tr>
+        <tr><td class="when">2014–2015</td><td class="what"><strong>MIT Seminar XXI</strong><span>Fellow</span></td><td class="link"></td></tr>
+      </table>
 
-    <section id="projects" class="container content-section text-justified">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>Academic Projects</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Rule5.ai - Probabilistic Prediction of Vessel Trajectories</strong></p>
-                <p class="small-text">My group and I trained a novel deep learning model on automatic identification system (AIS) data. The model provides tactically-meaningful probabilistic predictions of the trajectories of vessels in San Francisco Bay over the course of 30 minutes using six minutes of input data. Our solution is entirely novel and stands apart from recently published deterministic models.</p>
-                <p class="small-text">TensorFlow | AWS Athena | H3 | D3 | Leaflet</p>
-                <p class="education"><a href="https://www.ischool.berkeley.edu/projects/2021/rule5ai" target="_blank" rel="noopener noreferrer">VISIT Rule5.ai</a></p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>Visualizing San Francisco Bay Vessel Traffic</strong></p>
-                <p class="small-text">My team and I built a visualization of vessel traffic in San Francisco Bay using a large set of transponder data collected by the Coast Guard and provided by NOAA. Our aim was to provide professional mariners with a tool to understand vessel traffic patterns. To that end, we conducted nearly a dozen user tests with professional mariners and prioritized features using the MoSCoW framework.</p>
-                <p class="small-text">Python | Vega-Lite | Altair | GeoPandas | Mapshaper | HTML/CSS | Javascript</p>
-                <p class="education"><a href="https://gregtozzi.github.io/w209-ais" target="_blank" rel="noopener noreferrer">TRY THE APP</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/w209-ais" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-        </div>
+      <table class="record">
+        <caption class="caps">Certifications</caption>
+        <tr><td class="when">Dec 2022</td><td class="what"><strong>Databricks Certified Data Engineer Associate</strong></td><td class="link"></td></tr>
+        <tr><td class="when">Apr 2022</td><td class="what"><strong>Professional Scrum Product Owner I</strong></td><td class="link"></td></tr>
+        <tr><td class="when">Jan 2022</td><td class="what"><strong>KNIME L1</strong></td><td class="link"></td></tr>
+        <tr><td class="when">Jan 2021</td><td class="what"><strong>Certified TensorFlow Developer</strong></td><td class="link"></td></tr>
+      </table>
+    </div></div>
+  </section>
 
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Toward Automated Celestial Navigation with Deep Learning</strong></p>
-                <p class="small-text">A colleague and I set out to demonstrate that automated celestial navigation could be carried out at the edge. We built an exotic deep regression model in TensorFlow using the functional API, trained it in the cloud with a custom loss function and synthetic images we created using open source astronomy software, deployed the model to an NVIDIA Jetson TX2, and showed promising results against synthetic test images.</p>
-                <p class="small-text">Python | TensorFlow | Keras | ktrain | Bash | Docker | Edge</p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/deep_learning_celnav" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>Detecting Evidence of Gender Discrimination in Fijian Court Documents</strong></p>
-                <p class="small-text">A colleague and I built models to detect evidence of gender discrimination from court documents hand-labeled by domain experts. We explored the challenges that arise from having large variation in document sizes and content. Our modeling effort spanned word2vec to CNNs to cutting edge BERT-based transformer models.</p>
-                <p class="small-text">Python | NLP | TensorFlow | ktrain | Gensim | Huggingface | Explainable AI</p>
-                <p class="education"><a href="media/fijian_gbd_report.pdf" target="_blank" rel="noopener noreferrer">READ THE REPORT</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/w266_project" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-        </div>
+  <section id="published">
+    <div class="sec-head"><span class="num">03</span><h2>Published Work</h2></div>
+    <div class="cols"><div></div><div class="body pub">
+      <div>
+        <article class="pub-item">
+          <div class="meta caps">CNAS · August 2020</div>
+          <h3>Getting it Righter, Faster</h3>
+          <p>In a report for the Center for a New American Security, Dr. Kathryn McNabb Cochran and I argue that effective prediction is the cornerstone of agile decision-making. We survey predictive methods available to policymakers and present the results of a consulting engagement with Good Judgment, Inc. and the U.S. Department of State.</p>
+          <p>We identify the political and structural obstacles to acting on model outputs and offer targeted recommendations to overcome them, informed by interviews with current and former cabinet secretaries, leaders at IARPA and In-Q-Tel, and academics.</p>
+          <a class="btn" href="https://www.cnas.org/publications/reports/getting-it-righter-faster" target="_blank" rel="noopener">Read the report ↗</a>
+        </article>
+        <article class="pub-item">
+          <div class="meta caps">San Francisco Bar Pilots · 2024</div>
+          <h3>San Francisco Bay Vessel Traffic</h3>
+          <p>A visualization of vessel traffic on San Francisco Bay, included in a commemorative book produced by the San Francisco Bar Pilots.</p>
+        </article>
+      </div>
+      <figure>
+        <div class="frame"><img src="media/visualization.png" alt="Map of San Francisco Bay with vessel tracks drawn in orange from the Golden Gate to Oakland and up through Carquinez Strait, with bar charts of transits by day, by length and speed, and by route." loading="lazy"></div>
+        <figcaption><b>Fig. 1</b>Vessel transits on San Francisco Bay from Coast Guard AIS data, with transits broken down by day, vessel length and speed, and route.</figcaption>
+      </figure>
+    </div></div>
+  </section>
 
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>A/B Testing for Email Fundraising</strong></p>
-                <p class="small-text">My team and I consulted with a non-profit to optimize their end-of-year email fundraising drive. We designed an experiment to test choices of from and subject lines, performed power calculations, provided random assignments to the client, built an analysis pipeline using the Mailchip API, and conducted statistical tests on the results. We even managed to find a statistically significant result.</p>
-                <p class="small-text">R | data.table | knitr | Causal Inference | Regression Analysis | Robust Statistics</p>
-                <p class="education"><a href="media/ab_test_report.pdf" target="_blank" rel="noopener noreferrer">READ THE REPORT</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/w266_project" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-            <div class="col-lg-4">
-                <p class="small-text"><strong>Detecting Pneumonia in Pediatric Chest X-Rays with Deep Learning</strong></p>
-                <p class="small-text">I applied a CNN to detecting pneumonia in pediatric chest x-rays, achieving 92% accuracy. I provided visualizations of intermediate activations to give a sense of what is happening in the convolutional layers.</p>
-                <p class="small-text">Python | TensorFlow | Keras | NumPy</p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/diagnosing_pneumonia/blob/master/Diagnosing_Pneumonia_from_Pediatric_Chest_X_Rays.ipynb" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Crime in North Carolina</strong></p>
-                <p class="small-text">I conducted a classic econometric analysis of crime data from North Carolina. I developed and compared regression models, considering the Gauss-Markov assumptions in each case and settling on a parsimonious model.</p>
-                <p class="small-text">R | knitr | Regression Analysis | ggplot2 | Robust Statistics</p>
-                <p class="education"><a href="media/north_carolina_crime.pdf" target="_blank" rel="noopener noreferrer">READ THE REPORT</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/north_carolina_crime" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-            <div class="col-lg-4 col-lg">
-                <p class="small-text"><strong>Modeling Probabilistic Forecasting</strong></p>
-                <p class="small-text">I built a model of probabilistic forecasting based on information learned from human interaction as a term paper for George Mason University's Introduction to Computational Social Science. I wrote the paper in Shiny to allow readers to interact with the model.</p>
-                <p class="small-text">R | Shiny | Bokeh | Computational Social Science</p>
-                <p class="education"><a href="https://gregtozzi.shinyapps.io/CSS600_Final_Paper" target="_blank" rel="noopener noreferrer">READ THE INTERACTIVE REPORT</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/CSS600/tree/master" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-        </div>
+  <section id="projects">
+    <div class="sec-head"><span class="num">04</span><h2>Academic Projects</h2></div>
+    <div class="cols"><div></div><div class="body">
+      <div class="projects">
 
-        <div class="row">
-            <div class="col-lg-4 col-lg-offset-2">
-                <p class="small-text"><strong>Network Dynamics of Hip-Hop Collaboration</strong></p>
-                <p class="small-text">I built a temporal graph of Oakland hip-hop collaborations from crowd-sourced data and used it to explore brokerage dynamics, detect the signature of the hyphy movement in network metrics, and develop a novel method for community detection based on connection acquisition behavior.</p>
-                <p class="small-text">R | Network Analysis | Temporal Graphs | Community Detection | Web Scraping</p>
-                <p class="education"><a href="media/Final_Paper_CSS692.pdf" target="_blank" rel="noopener noreferrer">READ THE PAPER</a></p>
-            </div>
-            <div class="col-lg-4 col-lg">
-                <p class="small-text"><strong>Iris Classifier Shiny App</strong></p>
-                <p class="small-text">The Hello World of data science, which I implemented in 2015. I built a Shiny application to demonstrate classification using random forrests and decision trees as part of Johns Hopkins University's Data Science Specialization on Coursera.</p>
-                <p class="small-text">R | Shiny | highcharteR | Decision Trees | Random Forrests</p>
-                <p class="education"><a href="https://gregtozzi.shinyapps.io/IrisClassifier" target="_blank" rel="noopener noreferrer">TRY THE APP</a></p>
-                <p class="small-text"><a href="https://github.com/gregtozzi/IrisClassifier" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-1.25x"></i> VIEW THE REPO</a></p>
-            </div>
-        </div>
+        <article class="proj hot">
+          <span class="idx">P-01</span>
+          <h3>Rule5.ai — Probabilistic Prediction of Vessel Trajectories</h3>
+          <p>We trained a novel deep learning model on AIS data that gives tactically meaningful probabilistic predictions of vessel trajectories on San Francisco Bay 30 minutes out, from six minutes of input. It stands apart from the deterministic models published at the time.</p>
+          <ul class="tags"><li>TensorFlow</li><li>AWS Athena</li><li>H3</li><li>D3</li><li>Leaflet</li></ul>
+          <div class="links"><a class="tlink" href="https://www.ischool.berkeley.edu/projects/2021/rule5ai" target="_blank" rel="noopener">Visit Rule5.ai ↗</a></div>
+        </article>
 
-        
+        <article class="proj">
+          <span class="idx">P-02</span>
+          <h3>Visualizing San Francisco Bay Vessel Traffic</h3>
+          <p>A visualization of Bay vessel traffic built from Coast Guard transponder data provided by NOAA, made as a tool for professional mariners. We ran nearly a dozen user tests with mariners and prioritized features with the MoSCoW framework.</p>
+          <ul class="tags"><li>Python</li><li>Vega-Lite</li><li>Altair</li><li>GeoPandas</li><li>Mapshaper</li><li>JavaScript</li></ul>
+          <div class="links"><a class="tlink" href="https://gregtozzi.github.io/w209-ais" target="_blank" rel="noopener">Try the app ↗</a><a class="tlink" href="https://github.com/gregtozzi/w209-ais" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
 
-        
-    </section>
-    
-    <section id="contact" class="container content-section text-justified">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-                <h2>Contact</h2>
-            </div>
-        </div>
-        <div class="row bottom-row">
-            <div class="col-lg-2 col-lg-offset-2">
-              <p class="small-text"><a href="https://linkedin.com/in/gregorytozzi" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin fa-2x"></i> LinkedIn</a></p>
-            </div>
-            <div class="col-lg-2">
-              <p class="small-text"><a href="https://github.com/gregtozzi" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github fa-2x"></i> GitHub</a></p>
-            </div>
-            <div class="col-lg-2">
-              <p class="small-text"><a href="mailto:greg.tozzi@ischool.berkeley.edu">
-                    <i class="fas fa-at fa-2x"></i> email</a></p>
-            </div>
-        </div>
-    </section>
+        <article class="proj">
+          <span class="idx">P-03</span>
+          <h3>Toward Automated Celestial Navigation with Deep Learning</h3>
+          <p>A colleague and I showed that automated celestial navigation could run at the edge: a deep regression model with a custom loss, trained in the cloud on synthetic sky images we generated, deployed to an NVIDIA Jetson TX2 with promising results.</p>
+          <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>Docker</li><li>Edge</li></ul>
+          <div class="links"><a class="tlink" href="https://github.com/gregtozzi/deep_learning_celnav" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
 
+        <article class="proj">
+          <span class="idx">P-04</span>
+          <h3>Detecting Gender Discrimination in Fijian Court Documents</h3>
+          <p>Models to detect evidence of gender discrimination in court documents hand-labeled by domain experts, working through wide variation in document size and content. The work spanned word2vec, CNNs, and BERT-based transformers.</p>
+          <ul class="tags"><li>NLP</li><li>TensorFlow</li><li>Gensim</li><li>Hugging Face</li><li>Explainable AI</li></ul>
+          <div class="links"><a class="tlink" href="media/fijian_gbd_report.pdf" target="_blank" rel="noopener">Report ↗</a><a class="tlink" href="https://github.com/gregtozzi/w266_project" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
 
-    <!-- Core JavaScript Files -->
-    <script src="js/jquery-3.5.1.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.easing.min.js"></script>
+        <article class="proj">
+          <span class="idx">P-05</span>
+          <h3>A/B Testing for Email Fundraising</h3>
+          <p>We consulted with a non-profit on its end-of-year email drive: designed the experiment on sender and subject lines, ran power calculations, built an analysis pipeline on the Mailchimp API, and found a statistically significant result.</p>
+          <ul class="tags"><li>R</li><li>data.table</li><li>Causal Inference</li><li>Robust Statistics</li></ul>
+          <div class="links"><a class="tlink" href="media/ab_test_report.pdf" target="_blank" rel="noopener">Report ↗</a><a class="tlink" href="https://github.com/gregtozzi/w241_project" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
 
-    <!-- Custom Theme JavaScript -->
-    <script src="js/grayscale.js"></script>
+        <article class="proj">
+          <span class="idx">P-06</span>
+          <h3>Detecting Pneumonia in Pediatric Chest X-Rays</h3>
+          <p>A CNN that detects pneumonia in pediatric chest x-rays at 92% accuracy, with visualizations of intermediate activations showing what the convolutional layers respond to.</p>
+          <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>NumPy</li></ul>
+          <div class="links"><a class="tlink" href="https://github.com/gregtozzi/diagnosing_pneumonia/blob/master/Diagnosing_Pneumonia_from_Pediatric_Chest_X_Rays.ipynb" target="_blank" rel="noopener">Notebook ↗</a></div>
+        </article>
 
-    <footer class="container text-center">
-        <p class="small-text" style="padding: 20px 0; color: #888;">&copy; 2025 Gregory Tozzi. All rights reserved.</p>
-    </footer>
+        <article class="proj">
+          <span class="idx">P-07</span>
+          <h3>Crime in North Carolina</h3>
+          <p>A classic econometric analysis of North Carolina crime data: competing regression models checked against the Gauss-Markov assumptions, ending in a parsimonious model.</p>
+          <ul class="tags"><li>R</li><li>Regression</li><li>ggplot2</li><li>Robust Statistics</li></ul>
+          <div class="links"><a class="tlink" href="media/north_carolina_crime.pdf" target="_blank" rel="noopener">Report ↗</a><a class="tlink" href="https://github.com/gregtozzi/north_carolina_crime" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <span class="idx">P-08</span>
+          <h3>Modeling Probabilistic Forecasting</h3>
+          <p>A model of probabilistic forecasting driven by information learned from human interaction, written for George Mason's Introduction to Computational Social Science as an interactive Shiny paper.</p>
+          <ul class="tags"><li>R</li><li>Shiny</li><li>Bokeh</li><li>Computational Social Science</li></ul>
+          <div class="links"><a class="tlink" href="https://gregtozzi.shinyapps.io/CSS600_Final_Paper" target="_blank" rel="noopener">Interactive paper ↗</a><a class="tlink" href="https://github.com/gregtozzi/CSS600/tree/master" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <span class="idx">P-09</span>
+          <h3>Network Dynamics of Hip-Hop Collaboration</h3>
+          <p>A temporal graph of Oakland hip-hop collaborations from crowd-sourced data, used to study brokerage, find the signature of the hyphy movement in network metrics, and develop a new community-detection method based on how artists acquire connections.</p>
+          <ul class="tags"><li>R</li><li>Network Analysis</li><li>Temporal Graphs</li><li>Web Scraping</li></ul>
+          <div class="links"><a class="tlink" href="media/Final_Paper_CSS692.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <span class="idx">P-10</span>
+          <h3>Iris Classifier Shiny App</h3>
+          <p>The Hello World of data science, built in 2015 for the Johns Hopkins Data Science Specialization: a Shiny app demonstrating classification with decision trees and random forests.</p>
+          <ul class="tags"><li>R</li><li>Shiny</li><li>highcharteR</li><li>Random Forests</li></ul>
+          <div class="links"><a class="tlink" href="https://gregtozzi.shinyapps.io/IrisClassifier" target="_blank" rel="noopener">Try the app ↗</a><a class="tlink" href="https://github.com/gregtozzi/IrisClassifier" target="_blank" rel="noopener">Repo ↗</a></div>
+        </article>
+
+      </div>
+    </div></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="num">05</span><h2>Contact</h2></div>
+    <div class="cols"><div></div><div class="body">
+      <div class="contact caps">
+        <a href="https://linkedin.com/in/gregorytozzi" target="_blank" rel="noopener">LinkedIn <span class="arrow">→</span></a>
+        <a href="https://github.com/gregtozzi" target="_blank" rel="noopener">GitHub <span class="arrow">→</span></a>
+        <a href="mailto:greg.tozzi@ischool.berkeley.edu">Email <span class="arrow">→</span></a>
+      </div>
+    </div></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap caps">
+    <span>© 2026 Gregory Tozzi</span>
+    <span>Sheet 1 of 1</span>
+  </div>
+</footer>
 
 </body>
-
 </html>
-
